@@ -1,0 +1,59 @@
+:root{
+  --bsl-primary:#0ea5e9;
+  --bsl-bg:#fff;
+  --bsl-bg-active:#e6f6fe;
+  --bsl-border:#e5e7eb;
+  --bsl-radius:16px;
+}
+#bsl-container{ margin:1rem 0 1.25rem 0; }
+#bsl-container .bs-head{ margin-bottom:.5rem; }
+#bsl-container .bs-title{ font-weight:700; font-size:1.05rem; line-height:1.3; }
+#bsl-container .bs-subtitle{ color:#6b7280; font-size:.9rem; }
+
+#bsl-container .bs-grid{display:grid;grid-template-columns:1fr !important;gap:.5rem;}
+@media (max-width:780px){
+  #bsl-container .bs-grid{display:grid;grid-template-columns:1fr !important;gap:.5rem;}
+}
+
+#bsl-container .bs-card{
+  background: var(--bsl-bg);
+  border:1px solid var(--bsl-border);
+  border-radius: var(--bsl-radius);
+  padding:.75rem .9rem;
+  display:flex;
+  align-items:center;
+  gap:.75rem;
+  position:relative;
+  cursor:pointer;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+#bsl-container .bs-card input[type=radio]{ appearance:none; width:18px; height:18px; border:2px solid var(--bsl-primary); border-radius:999px; position:relative; }
+#bsl-container .bs-card input[type=radio]:checked{ background:var(--bsl-primary); box-shadow: inset 0 0 0 3px #fff; }
+#bsl-container .bs-card .bs-info strong{ display:block; font-weight:700; }
+#bsl-container .bs-card .bs-info em{ display:block; font-style:normal; color:#6b7280; font-size:.9rem; }
+
+#bsl-container .bs-card[data-badge]::after{
+  content: attr(data-badge);
+  position:absolute; top:.5rem; right:.5rem;
+  background: var(--bsl-primary);
+  color:#fff; padding:.15rem .45rem; border-radius:999px;
+  font-size:.75rem; font-weight:700;
+}
+
+#bsl-container .bs-card.is-active{
+  background: var(--bsl-bg-active);
+  border-color: var(--bsl-primary);
+  box-shadow: 0 4px 10px rgba(2,132,199,0.12);
+}
+
+#bsl-container .bs-card{ justify-content:space-between; }
+#bsl-container .bs-price{ margin-left:auto; text-align:right; line-height:1.1; }
+#bsl-container .bs-price-main{ display:block; font-weight:800; font-size:1.05rem; color:#065f46; }
+#bsl-container .bs-price-compare{ display:block; font-size:.85rem; color:#6b7280; text-decoration:line-through; }
+
+#bsl-container .bs-card{ width:100%; display:flex; overflow:visible; }
+#bsl-container .bs-card[data-badge]::after{
+  top:-10px; right:.75rem; transform:none;
+  box-shadow:0 3px 8px rgba(0,0,0,.12);
+  z-index:2;
+}
